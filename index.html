@@ -46,15 +46,11 @@
                         <i class="ph-fill ph-basketball text-3xl text-amber-300"></i>
                     </div>
                     <div>
-                        <h1 class="text-lg sm:text-xl font-bold tracking-tight">ระบบจัดแบ่งทีมนักกีฬาแชร์บอล กิจกรรมปีใหม่ พ.ศ. 2570</h1>
-                        <p class="text-xs sm:text-sm text-indigo-200">บัณฑิตวิทยาลัย มหาวิทยาลัยมหิดล • จัดสรรนักกีฬาและสุ่มแบ่งทีมแข่งขัน</p>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight">ระบบจัดการนักกีฬาและการแข่งขัน กิจกรรมปีใหม่ พ.ศ. 2570</h1>
+                        <p class="text-xs sm:text-sm text-indigo-200">บัณฑิตวิทยาลัย มหาวิทยาลัยมหิดล • จัดสรรนักกีฬาและบันทึกคะแนน 4 เกมส์</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
-                    <button onclick="openRandomizerModal()" class="flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-slate-900 px-4 py-2 rounded-lg text-sm font-bold transition shadow-sm cursor-pointer">
-                        <i class="ph-fill ph-shuffle text-lg"></i>
-                        <span>สุ่มแบ่งทีมแชร์บอล</span>
-                    </button>
                     <button onclick="exportCSV()" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm cursor-pointer">
                         <i class="ph ph-download-simple text-lg"></i>
                         <span>ส่งออก CSV</span>
@@ -120,7 +116,7 @@
             <!-- Gender -->
             <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center justify-between">
                 <div>
-                    <p class="text-sm font-medium text-slate-500">แบ่งตามเพศ </p>
+                    <p class="text-sm font-medium text-slate-500">แบ่งตามเพศ</p>
                     <div class="flex items-center gap-2 mt-1.5">
                         <span class="text-sm font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
                             👨 ชาย: <span id="stat-male">0</span>
@@ -145,8 +141,8 @@
                         <span class="w-3 h-3 rounded-full bg-pink-500"></span>
                         สรุปข้อมูลทีมสีชมพู (65 คน)
                     </h3>
-                    <button onclick="openRandomizerModal('ชมพู')" class="text-xs font-semibold bg-pink-600 hover:bg-pink-700 text-white px-3 py-1 rounded-full transition flex items-center gap-1 cursor-pointer shadow-xs">
-                        <i class="ph-bold ph-shuffle"></i> สุ่มแบ่ง 2 ทีม
+                    <button onclick="openTeamRosterModal('ชมพู')" class="text-xs font-semibold bg-pink-600 hover:bg-pink-700 text-white px-3 py-1 rounded-full transition flex items-center gap-1 cursor-pointer shadow-xs">
+                        <i class="ph-bold ph-list-checks"></i> ดูรายชื่อทีม
                     </button>
                 </div>
                 <div class="grid grid-cols-2 gap-3 text-center">
@@ -170,8 +166,8 @@
                         <span class="w-3 h-3 rounded-full bg-sky-500"></span>
                         สรุปข้อมูลทีมสีฟ้า (65 คน)
                     </h3>
-                    <button onclick="openRandomizerModal('ฟ้า')" class="text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white px-3 py-1 rounded-full transition flex items-center gap-1 cursor-pointer shadow-xs">
-                        <i class="ph-bold ph-shuffle"></i> สุ่มแบ่ง 2 ทีม
+                    <button onclick="openTeamRosterModal('ฟ้า')" class="text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white px-3 py-1 rounded-full transition flex items-center gap-1 cursor-pointer shadow-xs">
+                        <i class="ph-bold ph-list-checks"></i> ดูรายชื่อทีม
                     </button>
                 </div>
                 <div class="grid grid-cols-2 gap-3 text-center">
@@ -186,6 +182,69 @@
                         <p class="text-[11px] text-slate-400" id="blue-general-gender">ช: 0 | ญ: 0</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- 4 Games Scoreboard Section -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                        <i class="ph-fill ph-trophy"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-800 text-base sm:text-lg">ตารางบันทึกคะแนนการแข่งขัน (4 เกมส์)</h2>
+                        <p class="text-xs text-slate-500">กรอกคะแนนหรือเลือกทีมที่ชนะในแต่ละเกมส์ ระบบจะคำนวณคะแนนรวมและสรุปผลรางวัลอัตโนมัติ</p>
+                    </div>
+                </div>
+                <button onclick="resetScores()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
+                    <i class="ph ph-arrows-counter-clockwise"></i>
+                    <span>รีเซ็ตคะแนน</span>
+                </button>
+            </div>
+
+            <!-- Scoreboard Summary Banner -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                <!-- Pink Total Score -->
+                <div id="score-card-pink" class="rounded-2xl p-4 bg-gradient-to-br from-pink-50 to-white border-2 border-pink-200 flex flex-col justify-between transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 font-bold text-pink-700">
+                            <span class="w-3 h-3 rounded-full bg-pink-500"></span> คะแนนรวมสีชมพู
+                        </span>
+                        <span id="crown-pink" class="hidden text-xs font-bold bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full shadow-xs">👑 ทีมนำ</span>
+                    </div>
+                    <div class="my-2 text-center">
+                        <span id="total-score-pink" class="text-4xl font-extrabold text-pink-600 font-heading">0</span>
+                        <span class="text-sm text-pink-400 ml-1">คะแนน</span>
+                    </div>
+                </div>
+
+                <!-- Winner / Status Center Card -->
+                <div class="rounded-2xl p-4 bg-slate-900 text-white flex flex-col items-center justify-center text-center shadow-sm">
+                    <i class="ph-fill ph-medal text-3xl text-amber-400 mb-1"></i>
+                    <p class="text-xs text-slate-400 uppercase tracking-wider">สรุปผลการแข่งขัน</p>
+                    <p id="winner-announcement" class="text-base sm:text-lg font-bold text-amber-300 mt-1 font-heading">ยังไม่มีคะแนนการแข่งขัน</p>
+                    <p id="winner-subtext" class="text-xs text-slate-300 mt-0.5">สีที่ได้คะแนนรวมสูงสุดจะได้รับรางวัลชนะเลิศ</p>
+                </div>
+
+                <!-- Blue Total Score -->
+                <div id="score-card-blue" class="rounded-2xl p-4 bg-gradient-to-br from-sky-50 to-white border-2 border-sky-200 flex flex-col justify-between transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 font-bold text-sky-700">
+                            <span class="w-3 h-3 rounded-full bg-sky-500"></span> คะแนนรวมสีฟ้า
+                        </span>
+                        <span id="crown-blue" class="hidden text-xs font-bold bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full shadow-xs">👑 ทีมนำ</span>
+                    </div>
+                    <div class="my-2 text-center">
+                        <span id="total-score-blue" class="text-4xl font-extrabold text-sky-600 font-heading">0</span>
+                        <span class="text-sm text-sky-400 ml-1">คะแนน</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Games Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="games-container">
+                <!-- Game cards rendered by JS -->
             </div>
         </section>
 
@@ -213,24 +272,24 @@
                     <label class="block text-xs font-semibold text-slate-500 mb-1.5">กรองตามสีทีม</label>
                     <div class="flex rounded-xl bg-slate-100 p-1" id="filter-color">
                         <button data-val="all" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition cursor-pointer">ทั้งหมด</button>
-                        <button data-val="ชมพู" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-pink-600 transition cursor-pointer">🌸 สีชมพู</button>
-                        <button data-val="ฟ้า" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-sky-600 transition cursor-pointer">💠 สีฟ้า</button>
+                        <button data-val="ชมพู" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-pink-600 transition cursor-pointer">สีชมพู</button>
+                        <button data-val="ฟ้า" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-sky-600 transition cursor-pointer">สีฟ้า</button>
                     </div>
                 </div>
 
-                <!-- Athlete Filter -->
+                <!-- Type Filter -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">กรองตามประเภท</label>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">ประเภทผู้เข้าร่วม</label>
                     <div class="flex rounded-xl bg-slate-100 p-1" id="filter-type">
                         <button data-val="all" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition cursor-pointer">ทั้งหมด</button>
                         <button data-val="athlete" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-amber-600 transition cursor-pointer">🏅 นักกีฬา</button>
-                        <button data-val="general" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-800 transition cursor-pointer">ทั่วไป</button>
+                        <button data-val="general" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 transition cursor-pointer">ทั่วไป</button>
                     </div>
                 </div>
 
                 <!-- Gender Filter -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">กรองตามเพศ</label>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">เพศ</label>
                     <div class="flex rounded-xl bg-slate-100 p-1" id="filter-gender">
                         <button data-val="all" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition cursor-pointer">ทั้งหมด</button>
                         <button data-val="ชาย" class="filter-btn flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-blue-600 transition cursor-pointer">👨 ชาย</button>
@@ -242,21 +301,19 @@
 
         <!-- Data Table Section -->
         <section class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/50">
+            <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/50">
                 <h2 class="font-bold text-slate-800 flex items-center gap-2">
                     <i class="ph-fill ph-list-dashes text-indigo-600"></i>
-                    <span>รายชื่อผู้เข้าร่วมกิจกรรม</span>
+                    <span class="text-sm text-slate-600">แสดงรายชื่อทั้งหมด <strong id="showing-count" class="text-slate-900">130</strong> รายการ</span>
                 </h2>
-                <span class="text-xs font-medium text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200">
-                    แสดงผล <strong id="showing-count" class="text-indigo-600">0</strong> จาก 130 รายการ
-                </span>
+                <span class="text-xs text-slate-400">คลิกที่ปุ่มประเภทหรือเพศในตารางเพื่อสลับสถานะได้ทันที</span>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                            <th class="py-3.5 px-4 w-16 text-center">ลำดับ</th>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                            <th class="py-3.5 px-4 text-center w-16">ลำดับ</th>
                             <th class="py-3.5 px-4">ชื่อ - สกุล</th>
                             <th class="py-3.5 px-4 text-center">สีทีม</th>
                             <th class="py-3.5 px-4 text-center">ประเภท</th>
@@ -264,101 +321,82 @@
                         </tr>
                     </thead>
                     <tbody id="tableBody" class="divide-y divide-slate-100 text-sm">
-                        <!-- Rows will be populated by JS -->
+                        <!-- Data rows will be injected here via JS -->
                     </tbody>
                 </table>
             </div>
 
             <!-- Empty State -->
-            <div id="emptyState" class="hidden py-12 px-4 text-center">
-                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl">
-                    <i class="ph ph-magnifying-glass"></i>
-                </div>
-                <h3 class="text-base font-semibold text-slate-700">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</h3>
-                <p class="text-sm text-slate-500 mt-1">ลองเปลี่ยนคำค้นหา หรือกดปุ่ม "ล้างตัวกรอง" เพื่อดูข้อมูลทั้งหมด</p>
+            <div id="emptyState" class="hidden py-12 text-center">
+                <i class="ph ph-magnifying-glass text-4xl text-slate-300 mb-2"></i>
+                <p class="text-slate-500 font-medium">ไม่พบรายชื่อที่ตรงกับเงื่อนไขการค้นหา</p>
+                <button onclick="resetFilters()" class="mt-3 text-sm text-indigo-600 hover:underline font-medium cursor-pointer">แสดงรายชื่อทั้งหมด</button>
             </div>
         </section>
 
-        <!-- Note Footer -->
-        <footer class="text-center text-xs text-slate-400 pb-6 space-y-1">
-            <p>* หมายเหตุ: ข้อมูล "เพศ" วิเคราะห์จากแบบเสื้อที่เลือก (ชาย/หญิง) ร่วมกับชื่อบุคคล กรณีไม่ได้ระบุไซส์เสื้อในเอกสารต้นฉบับ ระบบได้จำแนกเพศตามชื่อบุคคลเพื่อความสมบูรณ์ในการแสดงผล</p>
-            <p>จัดทำเพื่อใช้จัดแบ่งทีมนักกีฬาแชร์บอล กิจกรรมปีใหม่ พ.ศ. 2570 บัณฑิตวิทยาลัย มหาวิทยาลัยมหิดล</p>
-        </footer>
     </main>
 
-    <!-- Chairball Team Randomizer Modal -->
-    <div id="randomizerModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-100 overflow-hidden my-8 animate-fade-in">
+    <!-- Team Roster Modal (1 Team per Color - Split Athlete & Cheerleader) -->
+    <div id="teamRosterModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-100 overflow-hidden my-8 animate-fade-in">
             <!-- Modal Header -->
-            <div class="bg-gradient-to-r from-indigo-900 to-purple-900 px-6 py-4 text-white flex items-center justify-between">
+            <div id="roster-modal-header" class="bg-gradient-to-r from-pink-600 to-rose-600 px-6 py-4 text-white flex items-center justify-between transition-colors">
                 <div class="flex items-center gap-2.5">
-                    <i class="ph-fill ph-basketball text-2xl text-amber-300"></i>
+                    <i class="ph-fill ph-users-four text-2xl text-white"></i>
                     <div>
-                        <h3 class="font-bold text-lg">ระบบสุ่มจัดทีมแข่งขันแชร์บอล (แบ่ง 2 ทีมย่อย)</h3>
-                        <p class="text-xs text-indigo-200">ระบบจะสุ่มแยกนักกีฬาออกเป็น 2 ทีม โดยเฉลี่ยสัดส่วน ชาย-หญิง ให้สมดุลกัน</p>
+                        <h3 id="roster-modal-title" class="font-bold text-lg">ทำเนียบรายชื่อทีมสีชมพู</h3>
+                        <p class="text-xs text-white/85">แบ่งสัดส่วนนักกีฬา / กองเชียร์ (เรียงลำดับผู้ชายขึ้นก่อน)</p>
                     </div>
                 </div>
-                <button onclick="closeRandomizerModal()" class="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer">
+                <button onclick="closeTeamRosterModal()" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer">
                     <i class="ph-bold ph-x text-xl"></i>
                 </button>
             </div>
 
-            <!-- Modal Controls -->
-            <div class="p-6 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-3">
-                    <span class="text-sm font-semibold text-slate-700">เลือกสีทีมที่ต้องการสุ่ม:</span>
-                    <div class="flex rounded-xl bg-slate-200/80 p-1">
-                        <button onclick="setRandomColor('ชมพู')" id="rand-btn-pink" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer">🌸 สีชมพู (<span id="rand-count-pink">0</span> คน)</button>
-                        <button onclick="setRandomColor('ฟ้า')" id="rand-btn-blue" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer">💠 สีฟ้า (<span id="rand-count-blue">0</span> คน)</button>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer bg-white px-3 py-2 rounded-lg border border-slate-200">
-                        <input type="checkbox" id="balanceGenderCheck" checked onchange="generateTeams()" class="rounded text-indigo-600 focus:ring-indigo-500">
-                        <span>เฉลี่ยสัดส่วน ชาย/หญิง เท่ากัน</span>
-                    </label>
-                    <button onclick="generateTeams()" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-sm cursor-pointer">
-                        <i class="ph-bold ph-shuffle"></i>
-                        <span>สุ่มใหม่</span>
-                    </button>
+            <!-- Modal Tabs (All / Athletes / Cheerleaders) -->
+            <div class="px-6 pt-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 pb-3">
+                <div class="flex rounded-xl bg-slate-200/70 p-1" id="roster-tab-group">
+                    <button onclick="switchRosterTab('all')" data-tab="all" class="roster-tab-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-800 shadow-xs transition cursor-pointer">ทั้งหมด (แยกหมวด)</button>
+                    <button onclick="switchRosterTab('athlete')" data-tab="athlete" class="roster-tab-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-amber-700 transition cursor-pointer">🏅 เฉพาะนักกีฬา</button>
+                    <button onclick="switchRosterTab('cheerleader')" data-tab="cheerleader" class="roster-tab-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-indigo-700 transition cursor-pointer">📣 เฉพาะกองเชียร์</button>
                 </div>
             </div>
 
-            <!-- Generated Teams Display -->
-            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 max-h-[60vh] overflow-y-auto">
-                <!-- Sub-Team A -->
-                <div class="rounded-xl border-2 border-indigo-100 bg-indigo-50/30 overflow-hidden">
-                    <div class="bg-indigo-600 text-white px-4 py-3 flex items-center justify-between">
-                        <h4 class="font-bold flex items-center gap-2" id="teamA-title">ทีม A</h4>
-                        <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-medium" id="teamA-stats">0 คน</span>
+            <!-- Single Team Display -->
+            <div class="p-6 max-h-[62vh] overflow-y-auto">
+                <div id="roster-single-box" class="rounded-xl border-2 border-pink-200 bg-pink-50/30 overflow-hidden transition-all flex flex-col">
+                    <div id="roster-single-banner" class="bg-pink-600 text-white px-4 py-3">
+                        <div class="flex items-center justify-between">
+                            <h4 id="roster-single-name" class="font-bold flex items-center gap-2">🌸 ทีมสีชมพู</h4>
+                            <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-medium" id="roster-single-stats">รวม 65 คน</span>
+                        </div>
+                        <!-- Proportion Bar -->
+                        <div class="mt-2.5 space-y-1">
+                            <div class="flex justify-between text-[11px] font-medium text-white/95" id="roster-single-ratio-text">
+                                <span>🏅 นักกีฬา: 0 (0%)</span>
+                                <span>📣 กองเชียร์: 0 (0%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-black/25 rounded-full overflow-hidden flex">
+                                <div id="roster-single-bar-ath" class="bg-amber-300 h-full transition-all duration-300" style="width: 50%"></div>
+                                <div id="roster-single-bar-cheer" class="bg-white/85 h-full transition-all duration-300" style="width: 50%"></div>
+                            </div>
+                        </div>
                     </div>
-                    <ul id="teamA-list" class="divide-y divide-indigo-100/80 p-2 text-sm">
-                        <!-- Members A -->
-                    </ul>
-                </div>
-
-                <!-- Sub-Team B -->
-                <div class="rounded-xl border-2 border-purple-100 bg-purple-50/30 overflow-hidden">
-                    <div class="bg-purple-600 text-white px-4 py-3 flex items-center justify-between">
-                        <h4 class="font-bold flex items-center gap-2" id="teamB-title">ทีม B</h4>
-                        <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-medium" id="teamB-stats">0 คน</span>
+                    <div id="roster-single-content" class="p-3.5 space-y-4">
+                        <!-- Single Color Members -->
                     </div>
-                    <ul id="teamB-list" class="divide-y divide-purple-100/80 p-2 text-sm">
-                        <!-- Members B -->
-                    </ul>
                 </div>
             </div>
 
             <!-- Modal Footer -->
             <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <p class="text-xs text-slate-500">* สามารถกด "สุ่มใหม่" ได้เรื่อยๆ จนกว่าจะได้รายชื่อทีมที่ลงตัว</p>
+                <p class="text-xs text-slate-500">* สลับสถานะนักกีฬา/กองเชียร์ได้จากตารางหลัก</p>
                 <div class="flex items-center gap-2">
-                    <button onclick="copyTeamsToClipboard()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer">
+                    <button onclick="copyRosterToClipboard()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer">
                         <i class="ph ph-copy"></i>
-                        <span>คัดลอกรายชื่อ 2 ทีม</span>
+                        <span id="copy-roster-btn-text">คัดลอกรายชื่อสีนี้</span>
                     </button>
-                    <button onclick="closeRandomizerModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                    <button onclick="closeTeamRosterModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-200 transition cursor-pointer">
                         ปิดหน้าต่าง
                     </button>
                 </div>
@@ -391,7 +429,7 @@
             { id: 12, name: "ณัฐวัฒน์ อัครโภคิณศิริ", color: "ชมพู", isAthlete: true, gender: "ชาย", shirt: "-", extra: "-" },
             { id: 13, name: "ดุลภากร นุชดอนไผ่", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "-", extra: "-" },
             { id: 14, name: "ทศพล อินทประเสริฐ", color: "ชมพู", isAthlete: true, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
-            { id: 15, name: "ทักษิณ รัตนพลวชิรวดี", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 15, name: "ทักษิณ รัตนพลวชิรวดี", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
             { id: 16, name: "ธนโชติ ด่านมะลิ", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "-", extra: "-" },
             { id: 17, name: "ธนภัทร สิริไพโรจน์", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "-", extra: "-" },
             { id: 18, name: "ธนะพัฒน์ วสุสมบูรณ์ยศ", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "-", extra: "-" },
@@ -401,8 +439,8 @@
             { id: 22, name: "ธัญวลัย สิริไพโรจน์", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "-", extra: "ฟ้า ญ M 36" },
             { id: 23, name: "นฐมล จักรเพ็ชร", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "ชาย M 40\"", extra: "ฟ้า ช XL = 2" },
             { id: 24, name: "นภดล วณิชวรนันท์", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
-            { id: 25, name: "นภพล แพนพันธ์อ้วน", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
-            { id: 26, name: "นรากร กาญจนะ", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย 2XL 46\"", extra: "-" },
+            { id: 25, name: "นภพล แพนพันธ์อ้วน", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย 3XL 48\"", extra: "-" },
+            { id: 26, name: "นรากร กาญจนะ", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
             { id: 27, name: "นันทวัน สุวงศ์", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "หญิง XL 40\"", extra: "-" },
             { id: 28, name: "นิชาภา วงษ์มหัทธน", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "ชาย 2XL 46\"", extra: "-" },
             { id: 29, name: "เนาวรัตน์ อิ่มใจ", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "หญิง L 38\"", extra: "-" },
@@ -421,74 +459,74 @@
             { id: 42, name: "รุ่งฤดี ประคองทรัพย์", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "-", extra: "ฟ้า ญ XL 40" },
             { id: 43, name: "ลลิตา อดุลย์กิตติไพศาล", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 44, name: "วรเดช ศรีปัญญาวุฒิคุณ", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "ฟ้า ช XL 44" },
-            { id: 45, name: "วรินทร์ กฤตยาเกียรณ", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "ชาย M 40\"", extra: "-" },
-            { id: 46, name: "วิชาญ ภิรมย์บัว", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย M 40\"", extra: "ฟ้า ช L 42" },
-            { id: 47, name: "วิษุวัต มหิทธิกร", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย M 40\"", extra: "-" },
-            { id: 48, name: "วีรชาติ พนาวิวัฒน์", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย 2XL 46\"", extra: "-" },
+            { id: 45, name: "รินทร์ กฤตยาเกียรณ", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 46, name: "วิชาญ ภิรมย์บัว", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "ฟ้า ช L 42" },
+            { id: 47, name: "วิษุวัต มหิทธิกร", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 48, name: "วีรชาติ พนาวิวัฒน์", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย 3XL 48\"", extra: "-" },
             { id: 49, name: "วีรยา จยาวรรณ", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "หญิง M 36\"", extra: "-" },
             { id: 50, name: "ศรีวรรณา ขวัญชุม", color: "ชมพู", isAthlete: true, gender: "หญิง", shirt: "-", extra: "ฟ้า ช S 38" },
             { id: 51, name: "ศุภานิช นุ่มดี", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "หญิง M 36\"", extra: "-" },
-            { id: 52, name: "สมชัย ตระการรุ่ง", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 52, name: "สมชัย ตระการรุ่ง", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
             { id: 53, name: "สินีวัลยา วิชิต", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "หญิง M 36\"", extra: "-" },
             { id: 54, name: "สุนันทา สระโพธิ์ทอง", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "หญิง M 36\"", extra: "-" },
-            { id: 55, name: "สุพจน์ ยี่ทอง", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย M 40\"", extra: "-" },
+            { id: 55, name: "สุพจน์ ยี่ทอง", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
             { id: 56, name: "สุภาพร จตุรภัทร", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "หญิง L 38\"", extra: "-" },
             { id: 57, name: "สุภาพร นพเก้า", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "หญิง M 36\"", extra: "-" },
             { id: 58, name: "สุภาพร มั่นหรั่ง", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "-", extra: "ฟ้า ช XL 44" },
             { id: 59, name: "สุวรรณี นพรัตน์ศิริ", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 60, name: "อภิรุม ชุมสาย ณ อยุธยา", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย M 40\"", extra: "-" },
+            { id: 60, name: "อภิรุม ชุมสาย ณ อยุธยา", color: "ชมพู", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
             { id: 61, name: "อมรรัตน์ ภู่นคร", color: "ชมพู", isAthlete: true, gender: "หญิง", shirt: "-", extra: "ฟ้า ญ XL 40" },
-            { id: 62, name: "อรนันท์ ดีพรม", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "ชาย M 40\"", extra: "-" },
-            { id: 63, name: "อรรัตน์ ตั้งทองเพ็ชร", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "ชาย M 40\"", extra: "-" },
+            { id: 62, name: "อรนันท์ ดีพรม", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 63, name: "อรรัตน์ ตั้งทองเพ็ชร", color: "ชมพู", isAthlete: false, gender: "หญิง", shirt: "ชาย L 42\"", extra: "-" },
             { id: 64, name: "อ้อย ไชยมาตย์", color: "ชมพู", isAthlete: true, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 65, name: "อาณัติ ปาลพันธุ์", color: "ชมพู", isAthlete: true, gender: "ชาย", shirt: "ชาย 2XL 46\"", extra: "ฟ้า ช 2XL 46" },
+            { id: 65, name: "อาณัติ ปาลพันธุ์", color: "ชมพู", isAthlete: true, gender: "ชาย", shirt: "ชาย 3XL 48\"", extra: "ฟ้า ช 2XL 46" },
 
             // --- สีฟ้า (1-65) ---
-            { id: 1, name: "Aung Win Tun", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย 2XL 46\"", extra: "-" },
+            { id: 1, name: "Aung Win Tun", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย 3XL 48\"", extra: "-" },
             { id: 2, name: "กนกวรรณ ด่านมะลิ", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 3, name: "กรรณิการ์ แสงศรี", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 4, name: "กรองทอง ปู่หลำ", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 5, name: "กิติพงษ์ เกียรติอมรเวช", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย M 40\"", extra: "-" },
-            { id: 6, name: "เกียรติพงศ์ มั่นเอี่ยม", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 5, name: "กิติพงษ์ เกียรติอมรเวช", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 6, name: "เกียรติพงค์ มั่นเอี่ยม", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
             { id: 7, name: "เครือวัลย์ สุขสมัย", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "ชมพู ญ L 38" },
             { id: 8, name: "จำลอง ดำแดง", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "-", extra: "-" },
             { id: 9, name: "จิราภรณ์ จีนสมุทร", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "ชาย S 38\"", extra: "ชมพู ญ L 38" },
-            { id: 10, name: "ฉัตรเฉลิม อิศรางกูร ณ อยุธยา", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
-            { id: 11, name: "ชนิดาภา สุทธิคณะ", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "หญิง S 34\"", extra: "-" },
-            { id: 12, name: "ชัชสิตาพัศ ศรีวิพัฒน์", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 13, name: "ฐิตารีย์ บุณตันตรา", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
+            { id: 10, name: "ฉัตรเฉลิม อิศรางกูร ณ อยุธยา", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "-", extra: "-" },
+            { id: 11, name: "ชนิดาภา สุทธิคณะ", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "-", extra: "-" },
+            { id: 12, name: "ชัชสิตาพัศ ศรีวิพัฒน์", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย XL 44\"", extra: "-" },
+            { id: 13, name: "ฐิตารีย์ บุณตันตรา", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "หญิง S 34\"", extra: "-" },
             { id: 14, name: "ฑิฆัมพร เล้าเจริญ", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "หญิง XL 40\"", extra: "-" },
             { id: 15, name: "ณัฐมน ว่องไววุฒิกุลเดช", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "หญิง XL 40\"", extra: "-" },
-            { id: 16, name: "ณัฐวุฒิ สิทธิสมาน", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย M 40\"", extra: "-" },
+            { id: 16, name: "ณัฐวุฒิ สิทธิสมาน", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
             { id: 17, name: "ทรงยศ จันทรกานต์", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
-            { id: 18, name: "ทัศนีย์ ทองทวี", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "หญิง M 36\"", extra: "-" },
-            { id: 19, name: "ทิวรรณ ปรานอุดมสุข", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย S 38\"", extra: "-" },
+            { id: 18, name: "ทัศนีย์ ทองทวี", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย S 38\"", extra: "-" },
+            { id: 19, name: "ทิวรรณ ปรานอุดมสุข", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "หญิง M 36\"", extra: "-" },
             { id: 20, name: "ธนภรณ์ เติมสายทอง", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 21, name: "นฤดล คงทน", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "-", extra: "-" },
-            { id: 22, name: "นฤพนธ์ เทียนขวัญ", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย M 40\"", extra: "-" },
-            { id: 23, name: "นวพล ศรีวัฒนทรัพย์", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย M 40\"", extra: "-" },
+            { id: 22, name: "นฤพนธ์ เทียนขวัญ", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 23, name: "นวพล ศรีวัฒนทรัพย์", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
             { id: 24, name: "นันทิยา ปิ่นปลื้มจิต", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 25, name: "นูรุลฮุสนี ปารามัล", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย S 38\"", extra: "-" },
             { id: 26, name: "ปพิชญา ปภังกร", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 27, name: "ปภัสรา เสียงเสนาะ", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 28, name: "ประพิมพรรณ วงศ์จิตรัตน์", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
+            { id: 28, name: "ประพิมพรรณ วงศ์จิตรัต", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 29, name: "ปรานี สายประสม", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 30, name: "ปวริศ เพชรจันทร์", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย M 40\"", extra: "-" },
+            { id: 30, name: "ปวริศ เพชรจันทร์", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
             { id: 31, name: "ปิยนาถ ปิยสาธิต", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 32, name: "พนมพร เลี้ยงรักษา", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย M 40\"", extra: "-" },
+            { id: 32, name: "พนมพร เลี้ยงรักษา", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย L 42\"", extra: "-" },
             { id: 33, name: "พนิดา สร้อยสังวาลย์", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "หญิง S 34\"", extra: "-" },
             { id: 34, name: "พรทิพย์ นิสสะ", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 35, name: "พรศิริ อ่อนโพธิ์ทอง", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "ชาย M 40\"", extra: "-" },
-            { id: 36, name: "พรสวรรค์ สวัสดิ์ตาล", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "-", extra: "-" },
+            { id: 35, name: "พรศิริ อ่อนโพธิ์ทอง", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "-", extra: "-" },
+            { id: 36, name: "พรสวรรค์ สวัสดิ์ตาล", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "ชาย L 42\"", extra: "-" },
             { id: 37, name: "พลอยแสง กิจเลิศผล", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 38, name: "พิภพ เพ็ชรน้ำขาว", color: "ฟ้า", isAthlete: true, gender: "ชาย", shirt: "-", extra: "-" },
             { id: 39, name: "ภคปภา บัวบังศึก", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 40, name: "ภภัสสร บัญญาพานต์", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "ชาย M 40\"", extra: "ชมพู ญ XL 40" },
-            { id: 41, name: "ภูริวัฒน์ ภูริวัฒนกุล", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
-            { id: 42, name: "ยศกร ถั่วรุ่งเรือง", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 40, name: "ภภัสสร บัญญาพานต์", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "ชาย L 42\"", extra: "ชมพู ญ XL 40" },
+            { id: 41, name: "ภูริวัฒน์ ภูริวัฒนกุล", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
+            { id: 42, name: "ยศกร ถั่วรุ่งเรือง", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
             { id: 43, name: "รสริน กระต่ายทอง", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "หญิง L 38\"", extra: "-" },
-            { id: 44, name: "รัตติยา ใจเลิศ", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "ชาย L 42\"", extra: "ชมพู ช XL 44" },
-            { id: 45, name: "ลำดวน ทองบุญ", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย L 42\"", extra: "-" },
+            { id: 44, name: "รัตติยา ใจเลิศ", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "ชาย XL 44\"", extra: "ชมพู ช XL 44" },
+            { id: 45, name: "ลำดวน ทองบุญ", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย XL 44\"", extra: "-" },
             { id: 46, name: "วนฏ เงารังษี", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย M 40\"", extra: "-" },
             { id: 47, name: "วรวุฒิ ขันตี", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
             { id: 48, name: "วรัญชัย พนานุรักษา", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "-", extra: "-" },
@@ -498,17 +536,17 @@
             { id: 52, name: "ศศิรันญาศ์ จุลโพธิ์", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย M 40\"", extra: "-" },
             { id: 53, name: "ศศิวงศ์ ฮกมาลี", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 54, name: "ศิรินทร์ญา อุณอนันต์", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 55, name: "ศุกล สิทธิเจริญธรรม", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "ชาย M 40\"", extra: "-" },
-            { id: 56, name: "ศุภวิชญ์ มะเริงสิทธิ์", color: "ฟ้า", isAthlete: true, gender: "ชาย", shirt: "-", extra: "-" },
+            { id: 55, name: "ศุกล สิทธิเจริญธรรม", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "-", extra: "-" },
+            { id: 56, name: "ศุภวิชญ์ มะเริงสิทธิ์", color: "ฟ้า", isAthlete: true, gender: "ชาย", shirt: "ชาย 5XL 52\"", extra: "ชมพู ช 4XL 50" },
             { id: 57, name: "สปันนา ศรีเวียง", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
-            { id: 58, name: "สิทธิพัฒน์ สนตุ่น", color: "ฟ้า", isAthlete: true, gender: "ชาย", shirt: "ชาย 3XL 48\"", extra: "ชมพู ช 4XL 50" },
+            { id: 58, name: "สิทธิพัฒน์ สนตุ่น", color: "ฟ้า", isAthlete: true, gender: "ชาย", shirt: "-", extra: "-" },
             { id: 59, name: "สุดคนึง สหะเดช", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 60, name: "สุเทพ ยศศักดิ์ศรี", color: "ฟ้า", isAthlete: false, gender: "ชาย", shirt: "-", extra: "-" },
             { id: 61, name: "สุนทรี ปิ่นประชา", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "ชมพู ญ XL 40" },
             { id: 62, name: "สุนีย์ ตันสุพล", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "-", extra: "-" },
             { id: 63, name: "สุภาพร นวลลออง", color: "ฟ้า", isAthlete: false, gender: "หญิง", shirt: "ชาย M 40\"", extra: "-" },
-            { id: 64, name: "อภิชาติ ศรีศิลป์", color: "ฟ้า", isAthlete: true, gender: "ชาย", shirt: "ชาย L 42\"", extra: "-" },
-            { id: 65, name: "อรกัญญา สมบุญโต", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "หญิง L 38\"", extra: "-" }
+            { id: 64, name: "อภิชาติ ศรีศิลป์", color: "ฟ้า", isAthlete: true, gender: "ชาย", shirt: "ชาย XL 44\"", extra: "-" },
+            { id: 65, name: "อรกัญญา สมบุญโต", color: "ฟ้า", isAthlete: true, gender: "หญิง", shirt: "หญิง XL 40\"", extra: "-" }
         ];
 
         // State สำหรับตัวกรอง
@@ -519,42 +557,197 @@
             search: ''
         };
 
-        // ฟังก์ชันคำนวณสถิติภาพรวม
+        // คำนวณสถิติและอัปเดตตัวเลขบนหน้าจอ
         function calculateStats() {
             const total = participantsData.length;
             const pink = participantsData.filter(p => p.color === 'ชมพู');
             const blue = participantsData.filter(p => p.color === 'ฟ้า');
-            
             const athletes = participantsData.filter(p => p.isAthlete);
-            const generals = participantsData.filter(p => !p.isAthlete);
-            
-            const males = participantsData.filter(p => p.gender === 'ชาย');
-            const females = participantsData.filter(p => p.gender === 'หญิง');
+            const general = participantsData.filter(p => !p.isAthlete);
+            const male = participantsData.filter(p => p.gender === 'ชาย');
+            const female = participantsData.filter(p => p.gender === 'หญิง');
 
             // อัปเดตการ์ดด้านบน
             document.getElementById('stat-total').textContent = total;
             document.getElementById('stat-pink').textContent = pink.length;
             document.getElementById('stat-blue').textContent = blue.length;
             document.getElementById('stat-athlete').textContent = athletes.length;
-            document.getElementById('stat-general').textContent = generals.length;
-            document.getElementById('stat-male').textContent = males.length;
-            document.getElementById('stat-female').textContent = females.length;
+            document.getElementById('stat-general').textContent = general.length;
+            document.getElementById('stat-male').textContent = male.length;
+            document.getElementById('stat-female').textContent = female.length;
 
-            // อัปเดตสรุปรายสี - ชมพู
+            // อัปเดตรายละเอียดทีมสีชมพู
             const pinkAth = pink.filter(p => p.isAthlete);
             const pinkGen = pink.filter(p => !p.isAthlete);
             document.getElementById('pink-athlete').textContent = pinkAth.length;
-            document.getElementById('pink-athlete-gender').textContent = `ช: ${pinkAth.filter(p => p.gender === 'ชาย').length} | ญ: ${pinkAth.filter(p => p.gender === 'หญิง').length}`;
+            document.getElementById('pink-athlete-gender').textContent = `ช: ${pinkAth.filter(p=>p.gender==='ชาย').length} | ญ: ${pinkAth.filter(p=>p.gender==='หญิง').length}`;
             document.getElementById('pink-general').textContent = pinkGen.length;
-            document.getElementById('pink-general-gender').textContent = `ช: ${pinkGen.filter(p => p.gender === 'ชาย').length} | ญ: ${pinkGen.filter(p => p.gender === 'หญิง').length}`;
+            document.getElementById('pink-general-gender').textContent = `ช: ${pinkGen.filter(p=>p.gender==='ชาย').length} | ญ: ${pinkGen.filter(p=>p.gender==='หญิง').length}`;
 
-            // อัปเดตสรุปรายสี - ฟ้า
+            // อัปเดตรายละเอียดทีมสีฟ้า
             const blueAth = blue.filter(p => p.isAthlete);
             const blueGen = blue.filter(p => !p.isAthlete);
             document.getElementById('blue-athlete').textContent = blueAth.length;
-            document.getElementById('blue-athlete-gender').textContent = `ช: ${blueAth.filter(p => p.gender === 'ชาย').length} | ญ: ${blueAth.filter(p => p.gender === 'หญิง').length}`;
+            document.getElementById('blue-athlete-gender').textContent = `ช: ${blueAth.filter(p=>p.gender==='ชาย').length} | ญ: ${blueAth.filter(p=>p.gender==='หญิง').length}`;
             document.getElementById('blue-general').textContent = blueGen.length;
-            document.getElementById('blue-general-gender').textContent = `ช: ${blueGen.filter(p => p.gender === 'ชาย').length} | ญ: ${blueGen.filter(p => p.gender === 'หญิง').length}`;
+            document.getElementById('blue-general-gender').textContent = `ช: ${blueGen.filter(p=>p.gender==='ชาย').length} | ญ: ${blueGen.filter(p=>p.gender==='หญิง').length}`;
+        }
+
+        // --- ระบบแสดงรายชื่อแต่ละสี (แสดงทีละสี แบ่งสัดส่วน นักกีฬา / กองเชียร์) ---
+        let currentRosterTab = 'all';
+        let currentRosterColor = 'ชมพู';
+
+        function switchRosterTab(tab) {
+            currentRosterTab = tab;
+            const buttons = document.querySelectorAll('.roster-tab-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-tab') === tab) {
+                    btn.classList.add('bg-white', 'text-slate-800', 'shadow-xs');
+                    btn.classList.remove('text-slate-600');
+                } else {
+                    btn.classList.remove('bg-white', 'text-slate-800', 'shadow-xs');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+            renderSingleTeamRoster();
+        }
+
+        function openTeamRosterModal(selectedColor = 'ชมพู') {
+            currentRosterColor = selectedColor || 'ชมพู';
+            renderSingleTeamRoster();
+            document.getElementById('teamRosterModal').classList.remove('hidden');
+        }
+
+        function closeTeamRosterModal() {
+            document.getElementById('teamRosterModal').classList.add('hidden');
+        }
+
+        function renderSingleTeamRoster() {
+            const isPink = currentRosterColor === 'ชมพู';
+            const sortMaleFirst = (list) => [...list].sort((a, b) => {
+                if (a.gender === b.gender) return a.id - b.id;
+                return a.gender === 'ชาย' ? -1 : 1;
+            });
+
+            const allMembers = sortMaleFirst(participantsData.filter(p => p.color === currentRosterColor));
+            const athletes = allMembers.filter(m => m.isAthlete);
+            const cheerleaders = allMembers.filter(m => !m.isAthlete);
+            const total = allMembers.length || 1;
+
+            const athPct = Math.round((athletes.length / total) * 100);
+            const cheerPct = 100 - athPct;
+
+            // อัปเดตธีมสีตามทีมที่เลือก
+            const headerEl = document.getElementById('roster-modal-header');
+            const titleEl = document.getElementById('roster-modal-title');
+            const boxEl = document.getElementById('roster-single-box');
+            const bannerEl = document.getElementById('roster-single-banner');
+            const nameEl = document.getElementById('roster-single-name');
+
+            if (isPink) {
+                headerEl.className = 'bg-gradient-to-r from-pink-600 to-rose-600 px-6 py-4 text-white flex items-center justify-between transition-colors';
+                titleEl.textContent = 'ทำเนียบรายชื่อทีมสีชมพู';
+                boxEl.className = 'rounded-xl border-2 border-pink-200 bg-pink-50/30 overflow-hidden transition-all flex flex-col';
+                bannerEl.className = 'bg-pink-600 text-white px-4 py-3';
+                nameEl.textContent = '🌸 ทีมสีชมพู';
+            } else {
+                headerEl.className = 'bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-4 text-white flex items-center justify-between transition-colors';
+                titleEl.textContent = 'ทำเนียบรายชื่อทีมสีฟ้า';
+                boxEl.className = 'rounded-xl border-2 border-sky-200 bg-sky-50/30 overflow-hidden transition-all flex flex-col';
+                bannerEl.className = 'bg-sky-600 text-white px-4 py-3';
+                nameEl.textContent = '💠 ทีมสีฟ้า';
+            }
+
+            document.getElementById('copy-roster-btn-text').textContent = `คัดลอกรายชื่อสี${currentRosterColor}`;
+            document.getElementById('roster-single-stats').textContent = `รวม ${allMembers.length} คน`;
+            document.getElementById('roster-single-ratio-text').innerHTML = `
+                <span>🏅 นักกีฬา: <strong>${athletes.length} คน</strong> (${athPct}%)</span>
+                <span>📣 กองเชียร์: <strong>${cheerleaders.length} คน</strong> (${cheerPct}%)</span>
+            `;
+            document.getElementById('roster-single-bar-ath').style.width = `${athPct}%`;
+            document.getElementById('roster-single-bar-cheer').style.width = `${cheerPct}%`;
+
+            const contentEl = document.getElementById('roster-single-content');
+            contentEl.innerHTML = '';
+
+            const buildGroupSection = (title, badgeClass, list) => {
+                const mCount = list.filter(m => m.gender === 'ชาย').length;
+                const fCount = list.filter(m => m.gender === 'หญิง').length;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'bg-white rounded-xl border border-slate-200/80 overflow-hidden shadow-2xs';
+
+                const header = document.createElement('div');
+                header.className = `px-3.5 py-2 flex items-center justify-between border-b border-slate-100 ${badgeClass}`;
+                header.innerHTML = `
+                    <span class="font-bold text-xs">${title}</span>
+                    <span class="text-[11px] font-semibold">${list.length} คน (ช:${mCount} | ญ:${fCount})</span>
+                `;
+                wrapper.appendChild(header);
+
+                const ul = document.createElement('ul');
+                ul.className = 'divide-y divide-slate-100 text-sm';
+
+                if (list.length === 0) {
+                    ul.innerHTML = `<li class="p-3 text-center text-slate-400 text-xs">ไม่มีรายชื่อในหมวดนี้</li>`;
+                } else {
+                    list.forEach((m, index) => {
+                        const li = document.createElement('li');
+                        li.className = 'px-3.5 py-2 flex items-center justify-between hover:bg-slate-50 transition';
+                        const genderIcon = m.gender === 'ชาย'
+                            ? '<span class="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded">👨 ชาย</span>'
+                            : '<span class="text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded">👩 หญิง</span>';
+
+                        li.innerHTML = `
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">${index + 1}</span>
+                                <span class="font-medium text-slate-800">${m.name}</span>
+                            </div>
+                            ${genderIcon}
+                        `;
+                        ul.appendChild(li);
+                    });
+                }
+
+                wrapper.appendChild(ul);
+                return wrapper;
+            };
+
+            if (currentRosterTab === 'all' || currentRosterTab === 'athlete') {
+                contentEl.appendChild(buildGroupSection('🏅 นักกีฬา', 'bg-amber-50/90 text-amber-900', athletes));
+            }
+            if (currentRosterTab === 'all' || currentRosterTab === 'cheerleader') {
+                contentEl.appendChild(buildGroupSection('📣 กองเชียร์ / ทั่วไป', 'bg-slate-100/90 text-slate-700', cheerleaders));
+            }
+        }
+
+        function copyRosterToClipboard() {
+            const sortMaleFirst = (list) => [...list].sort((a, b) => {
+                if (a.gender === b.gender) return a.id - b.id;
+                return a.gender === 'ชาย' ? -1 : 1;
+            });
+
+            const members = sortMaleFirst(participantsData.filter(p => p.color === currentRosterColor));
+            const athletes = members.filter(m => m.isAthlete);
+            const cheerleaders = members.filter(m => !m.isAthlete);
+
+            const athText = athletes.map((m, i) => `  ${i + 1}. ${m.name} (${m.gender})`).join('\n') || '  - ไม่มี -';
+            const cheerText = cheerleaders.map((m, i) => `  ${i + 1}. ${m.name} (${m.gender})`).join('\n') || '  - ไม่มี -';
+            const icon = currentRosterColor === 'ชมพู' ? '🌸' : '💠';
+
+            const text = `${icon} ทำเนียบรายชื่อทีมสี${currentRosterColor} กิจกรรมปีใหม่ พ.ศ. 2570 (รวม ${members.length} คน)\n` +
+                         `====================================================\n` +
+                         `🏅 นักกีฬา (${athletes.length} คน):\n${athText}\n\n` +
+                         `📣 กองเชียร์ / ทั่วไป (${cheerleaders.length} คน):\n${cheerText}`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            showToast(`คัดลอกรายชื่อทีมสี${currentRosterColor}เรียบร้อยแล้ว`);
         }
 
         // ฟังก์ชันเรนเดอร์ตาราง
@@ -694,205 +887,143 @@
             });
 
             renderTable();
-            showToast('รีเซ็ตตัวกรองเรียบร้อยแล้ว');
+            showToast('ล้างตัวกรองทั้งหมดเรียบร้อยแล้ว');
         }
 
-        // ส่งออกข้อมูลเป็น CSV (รองรับภาษาไทยใน Excel ด้วย BOM)
+        // ส่งออกข้อมูลเป็นไฟล์ CSV
         function exportCSV() {
-            const headers = ['ลำดับในสี', 'ชื่อ-สกุล', 'สีทีม', 'ประเภท', 'เพศ'];
-            const rows = participantsData.map(item => [
-                item.id,
-                `"${item.name}"`,
-                item.color,
-                item.isAthlete ? 'นักกีฬา' : 'ทั่วไป',
-                item.gender
+            const headers = ['ลำดับในสี', 'ชื่อ - สกุล', 'สีทีม', 'ประเภท', 'เพศ'];
+            const rows = participantsData.map(p => [
+                p.id,
+                `"${p.name}"`,
+                p.color,
+                p.isAthlete ? 'นักกีฬา' : 'ทั่วไป',
+                p.gender
             ]);
 
-            const csvContent = "\uFEFF" + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-            
             const link = document.createElement('a');
             link.setAttribute('href', url);
-            link.setAttribute('download', 'รายชื่อนักกีฬาแชร์บอล_ปีใหม่2570_MUGR.csv');
+            link.setAttribute('download', 'MUGR_2570_Teams_Summary.csv');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            
+
             showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อยแล้ว');
         }
 
-        // --- ระบบสุ่มจัดทีมแข่งขันแชร์บอล ---
-        let currentRandomColor = 'ชมพู';
-        let lastGeneratedTeamA = [];
-        let lastGeneratedTeamB = [];
+        // --- ระบบบันทึกคะแนน 4 เกมส์ ---
+        let gamesData = [
+            { id: 1, name: 'เกมส์ที่ 1 (แชร์บอล)', pink: 0, blue: 0 },
+            { id: 2, name: 'เกมส์ที่ 2', pink: 0, blue: 0 },
+            { id: 3, name: 'เกมส์ที่ 3', pink: 0, blue: 0 },
+            { id: 4, name: 'เกมส์ที่ 4', pink: 0, blue: 0 }
+        ];
 
-        function openRandomizerModal(color = 'ชมพู') {
-            const pinkAthCount = participantsData.filter(p => p.color === 'ชมพู' && p.isAthlete).length;
-            const blueAthCount = participantsData.filter(p => p.color === 'ฟ้า' && p.isAthlete).length;
-            
-            document.getElementById('rand-count-pink').textContent = pinkAthCount;
-            document.getElementById('rand-count-blue').textContent = blueAthCount;
-            
-            document.getElementById('randomizerModal').classList.remove('hidden');
-            setRandomColor(color);
-        }
+        function renderGames() {
+            const container = document.getElementById('games-container');
+            container.innerHTML = '';
 
-        function closeRandomizerModal() {
-            document.getElementById('randomizerModal').classList.add('hidden');
-        }
+            gamesData.forEach((game, idx) => {
+                const pinkWin = game.pink > game.blue;
+                const blueWin = game.blue > game.pink;
 
-        function setRandomColor(color) {
-            currentRandomColor = color;
-            const btnPink = document.getElementById('rand-btn-pink');
-            const btnBlue = document.getElementById('rand-btn-blue');
-
-            if (color === 'ชมพู') {
-                btnPink.className = 'px-4 py-1.5 rounded-lg text-sm font-bold bg-pink-600 text-white shadow-sm transition cursor-pointer';
-                btnBlue.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-sky-600 transition cursor-pointer';
-            } else {
-                btnBlue.className = 'px-4 py-1.5 rounded-lg text-sm font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer';
-                btnPink.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-pink-600 transition cursor-pointer';
-            }
-            generateTeams();
-        }
-
-        function shuffleArray(array) {
-            const arr = [...array];
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
-        }
-
-        function generateTeams() {
-            const athletes = participantsData.filter(p => p.color === currentRandomColor && p.isAthlete);
-            const balanceGender = document.getElementById('balanceGenderCheck').checked;
-
-            let teamA = [];
-            let teamB = [];
-
-            // ตรวจสอบเงื่อนไขพิเศษสำหรับสีฟ้า (ศุภวิชญ์ + ปภัสรา อยู่ทีมเดียวกัน)
-            let remainingAthletes = [...athletes];
-            if (currentRandomColor === 'ฟ้า') {
-                const p1Idx = remainingAthletes.findIndex(p => p.name.includes('ศุภวิชญ์ มะเริงสิทธิ์'));
-                const p2Idx = remainingAthletes.findIndex(p => p.name.includes('ปภัสรา เสียงเสนาะ'));
-
-                if (p1Idx !== -1 && p2Idx !== -1) {
-                    const p1 = remainingAthletes[p1Idx];
-                    const p2 = remainingAthletes[p2Idx];
-                    remainingAthletes = remainingAthletes.filter(p => p !== p1 && p !== p2);
-
-                    if (Math.random() < 0.5) {
-                        teamA.push(p1, p2);
-                    } else {
-                        teamB.push(p1, p2);
-                    }
-                }
-            }
-
-            if (balanceGender) {
-                const males = shuffleArray(remainingAthletes.filter(p => p.gender === 'ชาย'));
-                const females = shuffleArray(remainingAthletes.filter(p => p.gender === 'หญิง'));
-
-                males.forEach(p => {
-                    const mA = teamA.filter(x => x.gender === 'ชาย').length;
-                    const mB = teamB.filter(x => x.gender === 'ชาย').length;
-                    if (mA < mB) {
-                        teamA.push(p);
-                    } else if (mB < mA) {
-                        teamB.push(p);
-                    } else {
-                        (Math.random() < 0.5 ? teamA : teamB).push(p);
-                    }
-                });
-
-                females.forEach(p => {
-                    const fA = teamA.filter(x => x.gender === 'หญิง').length;
-                    const fB = teamB.filter(x => x.gender === 'หญิง').length;
-                    if (fA < fB) {
-                        teamA.push(p);
-                    } else if (fB < fA) {
-                        teamB.push(p);
-                    } else {
-                        if (teamA.length < teamB.length) teamA.push(p);
-                        else if (teamB.length < teamA.length) teamB.push(p);
-                        else (Math.random() < 0.5 ? teamA : teamB).push(p);
-                    }
-                });
-            } else {
-                const shuffled = shuffleArray(remainingAthletes);
-                shuffled.forEach(p => {
-                    if (teamA.length < teamB.length) teamA.push(p);
-                    else if (teamB.length < teamA.length) teamB.push(p);
-                    else (Math.random() < 0.5 ? teamA : teamB).push(p);
-                });
-            }
-
-            // สลับลำดับรายชื่อภายในแต่ละทีม แล้วจัดเรียงให้ผู้ชายขึ้นก่อนผู้หญิง
-            const sortMaleFirst = (list) => shuffleArray(list).sort((a, b) => {
-                if (a.gender === b.gender) return 0;
-                return a.gender === 'ชาย' ? -1 : 1;
-            });
-
-            teamA = sortMaleFirst(teamA);
-            teamB = sortMaleFirst(teamB);
-
-            lastGeneratedTeamA = teamA;
-            lastGeneratedTeamB = teamB;
-
-            renderSubTeam('teamA', `สี${currentRandomColor} - ทีม A`, teamA);
-            renderSubTeam('teamB', `สี${currentRandomColor} - ทีม B`, teamB);
-        }
-
-        function renderSubTeam(prefix, title, members) {
-            document.getElementById(`${prefix}-title`).textContent = title;
-            const mCount = members.filter(m => m.gender === 'ชาย').length;
-            const fCount = members.filter(m => m.gender === 'หญิง').length;
-            document.getElementById(`${prefix}-stats`).textContent = `${members.length} คน (ช:${mCount} / ญ:${fCount})`;
-
-            const listEl = document.getElementById(`${prefix}-list`);
-            listEl.innerHTML = '';
-
-            members.forEach((m, index) => {
-                const li = document.createElement('li');
-                li.className = 'px-3 py-2.5 flex items-center justify-between hover:bg-white rounded-lg transition';
-                const genderIcon = m.gender === 'ชาย' 
-                    ? '<span class="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded">👨 ชาย</span>'
-                    : '<span class="text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded">👩 หญิง</span>';
-
-                li.innerHTML = `
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">${index + 1}</span>
-                        <span class="font-medium text-slate-800">${m.name}</span>
+                const card = document.createElement('div');
+                card.className = 'rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <input type="text" value="${game.name}" onchange="updateGameName(${idx}, this.value)"
+                                class="font-bold text-sm text-slate-800 bg-transparent border-b border-dashed border-slate-300 focus:border-indigo-500 focus:outline-none w-full py-0.5"
+                                title="คลิกเพื่อแก้ไขชื่อเกมส์">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-3">
+                            <!-- Pink Input -->
+                            <div class="bg-white p-2.5 rounded-lg border ${pinkWin ? 'border-pink-400 ring-2 ring-pink-100' : 'border-slate-200'} text-center">
+                                <label class="block text-xs font-semibold text-pink-600 mb-1">🌸 สีชมพู</label>
+                                <input type="number" min="0" value="${game.pink}" oninput="updateScore(${idx}, 'pink', this.value)"
+                                    class="w-full text-center font-bold text-lg text-slate-800 bg-slate-50 rounded-md py-1 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                            </div>
+                            <!-- Blue Input -->
+                            <div class="bg-white p-2.5 rounded-lg border ${blueWin ? 'border-sky-400 ring-2 ring-sky-100' : 'border-slate-200'} text-center">
+                                <label class="block text-xs font-semibold text-sky-600 mb-1">💠 สีฟ้า</label>
+                                <input type="number" min="0" value="${game.blue}" oninput="updateScore(${idx}, 'blue', this.value)"
+                                    class="w-full text-center font-bold text-lg text-slate-800 bg-slate-50 rounded-md py-1 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-400">
+                            </div>
+                        </div>
                     </div>
-                    ${genderIcon}
+                    <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-1.5">
+                        <span class="text-[11px] text-slate-400">ให้คะแนนชนะ (+10):</span>
+                        <div class="flex gap-1">
+                            <button onclick="quickWin(${idx}, 'pink')" class="px-2 py-1 text-[11px] font-semibold bg-pink-100 hover:bg-pink-200 text-pink-700 rounded transition cursor-pointer">ชมพูชนะ</button>
+                            <button onclick="quickWin(${idx}, 'blue')" class="px-2 py-1 text-[11px] font-semibold bg-sky-100 hover:bg-sky-200 text-sky-700 rounded transition cursor-pointer">ฟ้าชนะ</button>
+                        </div>
+                    </div>
                 `;
-                listEl.appendChild(li);
+                container.appendChild(card);
             });
+
+            updateTotalScores();
         }
 
-        function copyTeamsToClipboard() {
-            const formatTeam = (name, list) => {
-                const header = `🏆 ${name} (${list.length} คน)\n`;
-                const items = list.map((m, i) => `${i + 1}. ${m.name} (${m.gender})`).join('\n');
-                return header + items;
-            };
+        function updateGameName(idx, newName) {
+            gamesData[idx].name = newName.trim() || `เกมส์ที่ ${idx + 1}`;
+        }
 
-            const text = `ผลการสุ่มจัดทีมแข่งขันแชร์บอล - ทีมสี${currentRandomColor}\n` +
-                         `====================================\n` +
-                         formatTeam(`สี${currentRandomColor} ทีม A`, lastGeneratedTeamA) + `\n\n` +
-                         formatTeam(`สี${currentRandomColor} ทีม B`, lastGeneratedTeamB);
+        function updateScore(idx, team, val) {
+            const num = parseInt(val, 10);
+            gamesData[idx][team] = isNaN(num) || num < 0 ? 0 : num;
+            updateTotalScores();
+        }
 
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
+        function quickWin(idx, winner) {
+            if (winner === 'pink') {
+                gamesData[idx].pink += 10;
+            } else {
+                gamesData[idx].blue += 10;
+            }
+            renderGames();
+            showToast(`เพิ่ม +10 คะแนนให้ทีมสี${winner === 'pink' ? 'ชมพู' : 'ฟ้า'} ใน${gamesData[idx].name}`);
+        }
 
-            showToast(`คัดลอกรายชื่อทีมสี${currentRandomColor} (ทีม A และ ทีม B) เรียบร้อยแล้ว`);
+        function updateTotalScores() {
+            const totalPink = gamesData.reduce((sum, g) => sum + g.pink, 0);
+            const totalBlue = gamesData.reduce((sum, g) => sum + g.blue, 0);
+
+            document.getElementById('total-score-pink').textContent = totalPink;
+            document.getElementById('total-score-blue').textContent = totalBlue;
+
+            const crownPink = document.getElementById('crown-pink');
+            const crownBlue = document.getElementById('crown-blue');
+            const announcement = document.getElementById('winner-announcement');
+            const subtext = document.getElementById('winner-subtext');
+
+            crownPink.classList.add('hidden');
+            crownBlue.classList.add('hidden');
+
+            if (totalPink === 0 && totalBlue === 0) {
+                announcement.textContent = 'ยังไม่มีคะแนนการแข่งขัน';
+                subtext.textContent = 'สีที่ได้คะแนนรวมสูงสุดจะได้รับรางวัลชนะเลิศ';
+            } else if (totalPink > totalBlue) {
+                crownPink.classList.remove('hidden');
+                announcement.textContent = `🏆 ทีมสีชมพู นำอยู่ (${totalPink} คะแนน)`;
+                subtext.textContent = `นำทีมสีฟ้าอยู่ ${totalPink - totalBlue} คะแนน`;
+            } else if (totalBlue > totalPink) {
+                crownBlue.classList.remove('hidden');
+                announcement.textContent = `🏆 ทีมสีฟ้า นำอยู่ (${totalBlue} คะแนน)`;
+                subtext.textContent = `นำทีมสีชมพูอยู่ ${totalBlue - totalPink} คะแนน`;
+            } else {
+                announcement.textContent = `🤝 คะแนนเสมอกัน (${totalPink} - ${totalBlue})`;
+                subtext.textContent = 'ลุ้นคะแนนตัดสินในเกมส์ถัดไป!';
+            }
+        }
+
+        function resetScores() {
+            gamesData.forEach(g => { g.pink = 0; g.blue = 0; });
+            renderGames();
+            showToast('รีเซ็ตคะแนนทั้ง 4 เกมส์เรียบร้อยแล้ว');
         }
 
         // แสดงข้อความแจ้งเตือน (Toast)
@@ -910,6 +1041,7 @@
             calculateStats();
             setupFilters();
             renderTable();
+            renderGames();
         });
     </script>
 </body>
