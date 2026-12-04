@@ -596,15 +596,15 @@
                     ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-700 border border-pink-200"><span class="w-2 h-2 rounded-full bg-pink-500"></span>ชมพู</span>`
                     : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-700 border border-sky-200"><span class="w-2 h-2 rounded-full bg-sky-500"></span>ฟ้า</span>`;
 
-                // ประเภท Badge
+                // ประเภท Badge (คลิกสลับได้ทันที)
                 const typeBadge = item.isAthlete
-                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">🏅 นักกีฬา</span>`
-                    : `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">ทั่วไป</span>`;
+                    ? `<button onclick="toggleAthleteStatus('${item.color}', ${item.id})" title="คลิกเพื่อเปลี่ยนเป็น ทั่วไป" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200 hover:bg-amber-200 transition cursor-pointer">🏅 นักกีฬา <i class="ph-bold ph-arrows-left-right text-[10px] opacity-60"></i></button>`
+                    : `<button onclick="toggleAthleteStatus('${item.color}', ${item.id})" title="คลิกเพื่อเปลี่ยนเป็น นักกีฬา" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 border border-transparent hover:border-slate-300 transition cursor-pointer">ทั่วไป <i class="ph-bold ph-arrows-left-right text-[10px] opacity-40"></i></button>`;
 
-                // เพศ Badge
+                // เพศ Badge (คลิกสลับได้ทันที)
                 const genderBadge = item.gender === 'ชาย'
-                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">👨 ชาย</span>`
-                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-700 border border-rose-100">👩 หญิง</span>`;
+                    ? `<button onclick="toggleGender('${item.color}', ${item.id})" title="คลิกเพื่อเปลี่ยนเพศ" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-100 transition cursor-pointer">👨 ชาย <i class="ph-bold ph-arrows-left-right text-[10px] opacity-50"></i></button>`
+                    : `<button onclick="toggleGender('${item.color}', ${item.id})" title="คลิกเพื่อเปลี่ยนเพศ" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-700 border border-rose-100 hover:bg-rose-100 transition cursor-pointer">👩 หญิง <i class="ph-bold ph-arrows-left-right text-[10px] opacity-50"></i></button>`;
 
                 tr.innerHTML = `
                     <td class="py-3 px-4 text-center font-medium text-slate-500">${item.id}</td>
@@ -615,6 +615,28 @@
                 `;
                 tbody.appendChild(tr);
             });
+        }
+
+        // สลับสถานะ นักกีฬา <-> ทั่วไป
+        function toggleAthleteStatus(color, id) {
+            const person = participantsData.find(p => p.color === color && p.id === id);
+            if (person) {
+                person.isAthlete = !person.isAthlete;
+                calculateStats();
+                renderTable();
+                showToast(`อัปเดต "${person.name}" เป็น ${person.isAthlete ? '🏅 นักกีฬา' : 'ทั่วไป'} แล้ว`);
+            }
+        }
+
+        // สลับเพศ ชาย <-> หญิง
+        function toggleGender(color, id) {
+            const person = participantsData.find(p => p.color === color && p.id === id);
+            if (person) {
+                person.gender = person.gender === 'ชาย' ? 'หญิง' : 'ชาย';
+                calculateStats();
+                renderTable();
+                showToast(`เปลี่ยนเพศของ "${person.name}" เป็น ${person.gender} แล้ว`);
+            }
         }
 
         // ตั้งค่า Event Listeners สำหรับปุ่มตัวกรอง
@@ -751,24 +773,71 @@
             let teamA = [];
             let teamB = [];
 
-            if (balanceGender) {
-                const males = shuffleArray(athletes.filter(p => p.gender === 'ชาย'));
-                const females = shuffleArray(athletes.filter(p => p.gender === 'หญิง'));
+            // ตรวจสอบเงื่อนไขพิเศษสำหรับสีฟ้า (ศุภวิชญ์ + ปภัสรา อยู่ทีมเดียวกัน)
+            let remainingAthletes = [...athletes];
+            if (currentRandomColor === 'ฟ้า') {
+                const p1Idx = remainingAthletes.findIndex(p => p.name.includes('ศุภวิชญ์ มะเริงสิทธิ์'));
+                const p2Idx = remainingAthletes.findIndex(p => p.name.includes('ปภัสรา เสียงเสนาะ'));
 
-                males.forEach((p, idx) => (idx % 2 === 0 ? teamA : teamB).push(p));
-                females.forEach((p, idx) => {
-                    // สลับฝั่งเริ่มต้นเพื่อให้จำนวนรวม 2 ทีมใกล้เคียงกันที่สุดหากมีเศษคี่
-                    const startWithB = teamA.length > teamB.length;
-                    if (startWithB) {
-                        (idx % 2 === 0 ? teamB : teamA).push(p);
+                if (p1Idx !== -1 && p2Idx !== -1) {
+                    const p1 = remainingAthletes[p1Idx];
+                    const p2 = remainingAthletes[p2Idx];
+                    remainingAthletes = remainingAthletes.filter(p => p !== p1 && p !== p2);
+
+                    if (Math.random() < 0.5) {
+                        teamA.push(p1, p2);
                     } else {
-                        (idx % 2 === 0 ? teamA : teamB).push(p);
+                        teamB.push(p1, p2);
+                    }
+                }
+            }
+
+            if (balanceGender) {
+                const males = shuffleArray(remainingAthletes.filter(p => p.gender === 'ชาย'));
+                const females = shuffleArray(remainingAthletes.filter(p => p.gender === 'หญิง'));
+
+                males.forEach(p => {
+                    const mA = teamA.filter(x => x.gender === 'ชาย').length;
+                    const mB = teamB.filter(x => x.gender === 'ชาย').length;
+                    if (mA < mB) {
+                        teamA.push(p);
+                    } else if (mB < mA) {
+                        teamB.push(p);
+                    } else {
+                        (Math.random() < 0.5 ? teamA : teamB).push(p);
+                    }
+                });
+
+                females.forEach(p => {
+                    const fA = teamA.filter(x => x.gender === 'หญิง').length;
+                    const fB = teamB.filter(x => x.gender === 'หญิง').length;
+                    if (fA < fB) {
+                        teamA.push(p);
+                    } else if (fB < fA) {
+                        teamB.push(p);
+                    } else {
+                        if (teamA.length < teamB.length) teamA.push(p);
+                        else if (teamB.length < teamA.length) teamB.push(p);
+                        else (Math.random() < 0.5 ? teamA : teamB).push(p);
                     }
                 });
             } else {
-                const shuffled = shuffleArray(athletes);
-                shuffled.forEach((p, idx) => (idx % 2 === 0 ? teamA : teamB).push(p));
+                const shuffled = shuffleArray(remainingAthletes);
+                shuffled.forEach(p => {
+                    if (teamA.length < teamB.length) teamA.push(p);
+                    else if (teamB.length < teamA.length) teamB.push(p);
+                    else (Math.random() < 0.5 ? teamA : teamB).push(p);
+                });
             }
+
+            // สลับลำดับรายชื่อภายในแต่ละทีม แล้วจัดเรียงให้ผู้ชายขึ้นก่อนผู้หญิง
+            const sortMaleFirst = (list) => shuffleArray(list).sort((a, b) => {
+                if (a.gender === b.gender) return 0;
+                return a.gender === 'ชาย' ? -1 : 1;
+            });
+
+            teamA = sortMaleFirst(teamA);
+            teamB = sortMaleFirst(teamB);
 
             lastGeneratedTeamA = teamA;
             lastGeneratedTeamB = teamB;
